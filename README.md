@@ -26,3 +26,36 @@ The assistant will be able to answer questions such as:
 - How many credits are Python Programming and Statistics combined?
 - Do you have information about Computer Vision?
 We deliberately choose a small course catalogue because our goal isn't to build the world's best university assistant. Our goal is to study how reliably an LLM uses tools.
+
+### LLM Agent Tool-Calling Workflow
+
+```text
+                    User Question
+                         |
+                         v
+                     LLM Agent
+                         |
+                  Selects Search Tool
+                         |
+              +----------+----------+
+              |                     |
+              v                     v
+         Local Search           Live Search
+              |                     |
+              v                     v
+        Local CSV Dataset      PNU Website
+              |                     |
+              v                     v
+        Local Search Result    Live Search Result
+              |                     |
+              +----------+----------+
+                         |
+                         v
+                    LLM Agent
+                         |
+                         v
+                    Final Answer
+                         |
+                         v
+                     Evaluation
+```
