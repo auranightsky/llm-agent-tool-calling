@@ -82,7 +82,7 @@ TOOLS = [
 # 4. CONNECT TO PYTHON FUNCTIONS
 # =====================================
 
-AVAILABLE_TOOLS = {"search_courses_local": search_courses_loca}
+AVAILABLE_TOOLS = {"search_courses_local": search_courses_local}
 
 
 # =====================================
