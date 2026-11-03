@@ -33,25 +33,36 @@ We deliberately choose a small course catalogue because our goal isn't to build 
                     User Question
                          |
                          v
-                     LLM Agent
+                  +--------------+
+                  |   LLM Model  |
+                  |              |
+                  | Understands  |
+                  | User Question|
+                  +--------------+
                          |
-                  Selects Search Tool
+                  Chooses a Tool
                          |
               +----------+----------+
               |                     |
               v                     v
-         Local Search           Live Search
+        Local Search           Live Search
               |                     |
               v                     v
-        Local CSV Dataset      PNU Website
-              |                     |
-              v                     v
-        Local Search Result    Live Search Result
+          Local CSV             PNU Website
               |                     |
               +----------+----------+
+                         |
+                    Search Results
                          |
                          v
-                    LLM Agent
+                  +--------------+
+                  |   LLM Model  |
+                  |              |
+                  | Understands  |
+                  | Results and  |
+                  | Generates    |
+                  | Final Answer |
+                  +--------------+
                          |
                          v
                     Final Answer
@@ -59,3 +70,6 @@ We deliberately choose a small course catalogue because our goal isn't to build 
                          v
                      Evaluation
 ```
+
+**Local Search**: Searches a fixed CSV dataset downloaded from the PNU course catalogue.<br>
+**Live Search**: Searches the current PNU website for course information.
