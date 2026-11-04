@@ -1,85 +1,75 @@
-from pathlib import Path
-import pandas as pd
-
-# Find the main project directory
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
-# Define the CSV location
-CSV_PATH = PROJECT_ROOT / "data" / "ai_courses.csv"
-
-# Load the course dataset
-COURSE_DATA = pd.read_csv(CSV_PATH)
+import requests
+from bs4 import BeautifulSoup
+from io import BytesIO
+from pypdf import PdfReader
 
 
-def search_courses_local(course_name=None,department=None,professor=None):
-    """
-    Search the local PNU course catalogue.
 
-    Parameters:
-        course_name: Course name to search.
-        department: Department name to search.
-        professor: Professor name to search.
+# web scrapping
+def fetch_webpage(url):
 
-    Returns:
-        Matching course records.
-    """
+    response = requests.get(url, timeout=15)
 
-    # Check whether at least one search condition exists
-    if not course_name and not department and not professor:
-        return {
-            "source": "local_csv",
-            "error": "Please provide a course name, department, or professor.",
-            "results": []
-        }
+    response.raise_for_status()
 
-    # Create a copy of the original dataset
-    results = COURSE_DATA.copy()
+    soup = BeautifulSoup(response.text, "html.parser")
 
-    # Search by course name
-    if course_name:
-        results = results[
-            results["course_name"].astype(str).str.contains(
-                course_name,
-                case=False,
-                na=False,
-                regex=False
-            )
-        ]
+    for link in soup.find_all("a"):
 
-    # Search by department
-    if department:
-        results = results[
-            results["department"].astype(str).str.contains(
-                department,
-                case=False,
-                na=False,
-                regex=False
-            )
-        ]
+        link_text = link.get_text(strip=True)
 
-    # Search by professor
-    if professor:
-        results = results[
-            results["professor"].astype(str).str.contains(
-                professor,
-                case=False,
-                na=False,
-                regex=False
-            )
-        ]
+        link_url = link.get("href")
 
-    # Convert the results into dictionaries
-    records = results.astype(object).where(pd.notna(results), None).to_dict(orient="records")
+        if link_text and link_url:
 
-    # Return search results
-    return {
-        "source": "local_csv",
-        "result_count": len(records),
-        "results": records
-    }
+            print(link_text, ":", link_url)
+
+    webpage_text = soup.get_text(
+        separator=" ",
+        strip=True
+    )
+
+    return webpage_text
 
 
-# Test the search function independently
+def extract_pdf_text(pdf_url):
+
+    print("Downloading PDF...")
+
+    # 1. Download PDF into memory
+    response = requests.get(pdf_url, timeout=30)
+
+    response.raise_for_status()
+
+    pdf_data = BytesIO(response.content)
+
+    print("PDF downloaded successfully!")
+
+    # 2. Read PDF
+    reader = PdfReader(pdf_data)
+
+    print("Total pages:", len(reader.pages))
+
+    # 3. Extract text
+    extracted_text = ""
+
+    for page_number, page in enumerate(reader.pages):
+
+        page_text = page.extract_text() or ""
+
+        extracted_text += page_text + "\n"
+
+    print("PDF text extracted successfully!")
+
+    return extracted_text
+
+
 if __name__ == "__main__":
-    result = search_courses_local(course_name="기계학습")
-    print(result)
+
+    pdf_url = "https://bme.pusan.ac.kr/bbs/bme/2309/1505885/download.do"
+
+    result = extract_pdf_text(pdf_url)
+
+    print("\n========== EXTRACTED TEXT ==========\n")
+
+    print(result[:3000])

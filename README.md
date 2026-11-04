@@ -30,45 +30,39 @@ We deliberately choose a small course catalogue because our goal isn't to build 
 ### LLM Agent Tool-Calling Workflow
 
 ```text
-                    User Question
-                         |
-                         v
-                  +--------------+
-                  |   LLM Model  |
-                  |              |
-                  | Understands  |
-                  | User Question|
-                  +--------------+
-                         |
-                  Chooses a Tool
-                         |
-              +----------+----------+
-              |                     |
-              v                     v
-        Local Search           Live Search
-              |                     |
-              v                     v
-          Local CSV             PNU Website
-              |                     |
-              +----------+----------+
-                         |
-                    Search Results
-                         |
-                         v
-                  +--------------+
-                  |   LLM Model  |
-                  |              |
-                  | Understands  |
-                  | Results and  |
-                  | Generates    |
-                  | Final Answer |
-                  +--------------+
-                         |
-                         v
-                    Final Answer
-                         |
-                         v
-                     Evaluation
+            STUDENT QUESTION
+                  |
+                  v
+             LLM AGENT
+                  |
+                  v
+       Identify Student Information
+                  |
+                  v
+       PNU + Department + Degree
+                  |
+                  v
+          SEARCH ONLINE SOURCES
+                  |
+        +---------+---------+
+        |         |         |
+        v         v         v
+     Graduate   Course   Department
+     Regulations Catalogue Notices
+        |         |         |
+        +---------+---------+
+                  |
+                  v
+          EXTRACT INFORMATION
+                  |
+                  v
+          VERIFY INFORMATION
+                  |
+                  v
+          SEND DATA TO LLM
+                  |
+                  v
+        COMPREHENSIVE SUMMARY
 ```
 
 **Local Search**: Searches a fixed CSV dataset downloaded from the PNU course catalogue.<br>

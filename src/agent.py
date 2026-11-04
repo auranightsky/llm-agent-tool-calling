@@ -1,232 +1,114 @@
 import os
-import json
 
 from dotenv import load_dotenv
 from groq import Groq
 
 from src.prompts import SYSTEM_PROMPT
-from src.tools import search_courses_local
+from src.tools import extract_pdf_text
 
-
-# =====================================
-# 1. LOAD ENVIRONMENT VARIABLES
-# =====================================
-
+# 1. Load environment variables
 load_dotenv()
 
-API_KEY = os.getenv("GROQ_API_KEY")
-MODEL_NAME = os.getenv("MODEL_NAME")
 
-if not API_KEY:
-    raise ValueError("GROQ_API_KEY is missing from .env")
+# 2. Get API key and model name
+api_key = os.getenv("GROQ_API_KEY")
+model_name = os.getenv("MODEL_NAME")
 
-if not MODEL_NAME:
-    raise ValueError("MODEL_NAME is missing from .env")
+if not api_key:
+    raise ValueError("GROQ_API_KEY is missing!")
 
-
-# =====================================
-# 2. CONNECT TO GROQ
-# =====================================
-
-client = Groq(api_key=API_KEY)
+if not model_name:
+    raise ValueError("MODEL_NAME is missing!")
 
 
-# =====================================
-# 3. DEFINE AVAILABLE TOOLS
-# =====================================
+# 3. Connect to Groq
+client = Groq(api_key=api_key)
 
-TOOLS = [
+
+# 4. Initialize conversation history
+# 4. Load the official PNU curriculum
+CURRICULUM_PDF_URL = "https://bme.pusan.ac.kr/bbs/bme/2309/1505885/download.do"
+
+curriculum_text = extract_pdf_text(CURRICULUM_PDF_URL)
+
+# Keep only the AI major curriculum
+biomedical_start = curriculum_text.find("IC6001040")
+
+if biomedical_start != -1:
+    curriculum_text = curriculum_text[:biomedical_start]
+
+# 5. Initialize conversation history
+messages = [
     {
-        "type": "function",
+        "role": "system",
+        "content": SYSTEM_PROMPT
+    },
+    {
+        "role": "system",
+        "content": f"""
+OFFICIAL PNU AI MAJOR CURRICULUM:
 
-        "function": {
-            "name": "search_courses_local",
+{curriculum_text}
 
-            "description": (
-                "Search the local PNU course catalogue "
-                "by course name, department, or professor."
-            ),
+Use this document when answering questions about
+the AI major curriculum.
 
-            "parameters": {
-                "type": "object",
-
-                "properties": {
-
-                    "course_name": {
-                        "type": "string",
-                        "description": "Course name to search for."
-                    },
-
-                    "department": {
-                        "type": "string",
-                        "description": "Department name to search for."
-                    },
-
-                    "professor": {
-                        "type": "string",
-                        "description": "Professor name to search for."
-                    }
-
-                },
-
-                "required": [],
-
-                "additionalProperties": False
-            }
-        }
+Do not assume that every listed course is offered
+in the current semester.
+"""
     }
 ]
 
 
-# =====================================
-# 4. CONNECT TO PYTHON FUNCTIONS
-# =====================================
+# 5. Create the agent function
+def ask_agent(user_question):
 
-AVAILABLE_TOOLS = {"search_courses_local": search_courses_local}
+    # Add student's question to conversation
+    messages.append({
+        "role": "user",
+        "content": user_question
+    })
 
+    # Send conversation to Groq
+    response = client.chat.completions.create(
+        model=model_name,
+        messages=messages,
+        temperature=0
+    )
 
-# =====================================
-# 5. IMPLEMENT THE LLM AGENT
-# =====================================
+    # Extract AI response
+    answer = response.choices[0].message.content
 
-def run_agent(user_question):
+    # Save AI response to conversation
+    messages.append({
+        "role": "assistant",
+        "content": answer
+    })
 
-    # Store the conversation
-    messages = [
-
-        {
-            "role": "system",
-            "content": SYSTEM_PROMPT
-        },
-
-        {
-            "role": "user",
-            "content": user_question
-        }
-
-    ]
-
-    # Prevent infinite tool-calling loops
-    for _ in range(5):
-
-        # Send the question and tool definitions to Groq
-        response = client.chat.completions.create(
-
-            model=MODEL_NAME,
-
-            messages=messages,
-
-            tools=TOOLS,
-
-            tool_choice="auto",
-
-            temperature=0
-
-        )
-
-        # Get the LLM response
-        assistant_message = response.choices[0].message
-
-        # Add the response to conversation history
-        messages.append(
-            assistant_message.model_dump(exclude_none=True)
-        )
-
-        # Check whether the LLM wants to call a tool
-        if not assistant_message.tool_calls:
-
-            # No tool call: return the final answer
-            return assistant_message.content or ""
-
-        # Execute the requested tools
-        for tool_call in assistant_message.tool_calls:
-
-            tool_name = tool_call.function.name
-
-            # Convert JSON arguments into Python dictionary
-            arguments = json.loads(
-                tool_call.function.arguments
-            )
-
-            print(f"\n[Tool Selected]: {tool_name}")
-            print(f"[Arguments]: {arguments}")
-
-            # Check whether the tool is registered
-            if tool_name not in AVAILABLE_TOOLS:
-
-                tool_result = {
-                    "error": f"Unknown tool: {tool_name}"
-                }
-
-            else:
-
-                try:
-
-                    # Execute the Python function
-                    tool_result = AVAILABLE_TOOLS[tool_name](
-                        **arguments
-                    )
-
-                except (ValueError, TypeError) as error:
-
-                    tool_result = {
-                        "error": str(error)
-                    }
-
-            print("[Tool Executed Successfully]")
-
-            # Send the tool result back to the LLM
-            messages.append({
-
-                "role": "tool",
-
-                "tool_call_id": tool_call.id,
-
-                "content": json.dumps(
-                    tool_result,
-                    ensure_ascii=False,
-                    default=str
-                )
-
-            })
-
-    return "Maximum tool-calling limit reached."
+    return answer
 
 
-# =====================================
-# 6. RUN THE AGENT
-# =====================================
-
+# 6. Run the agent
 if __name__ == "__main__":
 
-    print("\n================================")
-    print("   PNU COURSE SEARCH AGENT")
-    print("   Powered by Groq")
-    print("================================\n")
-
+    print("\n========================================")
+    print("   PNU GRADUATE ACADEMIC ASSISTANT")
+    print("========================================")
+    print("Ask me about graduate academic requirements.")
     print("Type 'exit' to stop.\n")
 
     while True:
 
-        user_question = input("You: ").strip()
+        user_question = input("You: ")
 
-        if user_question.lower() in ["exit", "quit"]:
-
+        if user_question.lower() == "exit":
             print("Goodbye!")
             break
 
-        if not user_question:
+        if not user_question.strip():
             continue
 
-        try:
+        answer = ask_agent(user_question)
 
-            answer = run_agent(user_question)
-
-            print("\nAgent:", answer)
-
-            print("\n--------------------------------\n")
-
-        except Exception as error:
-
-            print("\nError:", error)
-            print()
+        print("\nAssistant:", answer)
+        print("\n----------------------------------------")
