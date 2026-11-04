@@ -66,7 +66,7 @@ def extract_pdf_text(pdf_url):
 
 if __name__ == "__main__":
 
-    pdf_url = "https://bme.pusan.ac.kr/bbs/bme/2309/1505885/download.do"
+    pdf_url = "https://cse.pusan.ac.kr/bbs/cse/2058/1520167/download.do"
 
     result = extract_pdf_text(pdf_url)
 

@@ -26,16 +26,24 @@ client = Groq(api_key=api_key)
 
 
 # 4. Initialize conversation history
-# 4. Load the official PNU curriculum
+# 5. Load the 2026 Fall semester guidance
+# 1. Load the AI curriculum
 CURRICULUM_PDF_URL = "https://bme.pusan.ac.kr/bbs/bme/2309/1505885/download.do"
 
 curriculum_text = extract_pdf_text(CURRICULUM_PDF_URL)
 
-# Keep only the AI major curriculum
+
+# 2. Remove the Biomedical Convergence section
 biomedical_start = curriculum_text.find("IC6001040")
 
 if biomedical_start != -1:
     curriculum_text = curriculum_text[:biomedical_start]
+
+
+# 3. Load the 2026 Fall semester guidance
+SEMESTER_GUIDANCE_PDF_URL = "https://cse.pusan.ac.kr/bbs/cse/2058/1520167/download.do"
+
+semester_guidance_text = extract_pdf_text(SEMESTER_GUIDANCE_PDF_URL)
 
 # 5. Initialize conversation history
 messages = [
@@ -43,22 +51,49 @@ messages = [
         "role": "system",
         "content": SYSTEM_PROMPT
     },
+
+    # Initial student profile
+    {
+        "role": "system",
+        "content": """
+        INITIAL STUDENT PROFILE:
+
+        University: Pusan National University
+        Department: 정보융합공학과
+        Major: AI전공
+        Degree: Master's
+        Admission semester: September 2026 (2학기)
+        Target semester: 2026 Fall (2학기)
+
+        IMPORTANT:
+        These details are already confirmed.
+        Do not ask the student to provide them again.
+        Use this profile unless the student corrects it.
+        """
+    },
+
+    # Official PDF information
     {
         "role": "system",
         "content": f"""
-OFFICIAL PNU AI MAJOR CURRICULUM:
+        OFFICIAL SOURCE 1: PNU AI MAJOR CURRICULUM
 
-{curriculum_text}
+        {curriculum_text}
 
-Use this document when answering questions about
-the AI major curriculum.
+        OFFICIAL SOURCE 2: PNU 2026 FALL SEMESTER GUIDANCE
 
-Do not assume that every listed course is offered
-in the current semester.
-"""
+        {semester_guidance_text}
+
+        INSTRUCTIONS:
+
+        1. Use Source 1 for AI-major curriculum information.
+        2. Use Source 2 for semester registration and academic rules.
+        3. Never confuse curriculum courses with actual semester offerings.
+        4. Never invent missing academic information.
+        5. If the sources do not contain an answer, say so clearly.
+        """
     }
 ]
-
 
 # 5. Create the agent function
 def ask_agent(user_question):
@@ -73,17 +108,20 @@ def ask_agent(user_question):
     response = client.chat.completions.create(
         model=model_name,
         messages=messages,
-        temperature=0
+        temperature=0,
+        max_completion_tokens=3500
     )
 
-    # Extract AI response
     answer = response.choices[0].message.content
 
-    # Save AI response to conversation
-    messages.append({
-        "role": "assistant",
-        "content": answer
-    })
+    print("\nDEBUG finish reason:", response.choices[0].finish_reason)
+    print("DEBUG content:", repr(answer))
+    print("DEBUG reasoning:", repr(response.choices[0].message.reasoning))
+    print("DEBUG usage:", response.usage)
+
+    if not answer:
+        answer = "The model returned an empty response."
+    messages.append({"role": "assistant", "content": answer})
 
     return answer
 

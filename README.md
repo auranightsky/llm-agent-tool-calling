@@ -30,39 +30,28 @@ We deliberately choose a small course catalogue because our goal isn't to build 
 ### LLM Agent Tool-Calling Workflow
 
 ```text
-            STUDENT QUESTION
-                  |
-                  v
-             LLM AGENT
-                  |
-                  v
-       Identify Student Information
-                  |
-                  v
-       PNU + Department + Degree
-                  |
-                  v
-          SEARCH ONLINE SOURCES
-                  |
-        +---------+---------+
-        |         |         |
-        v         v         v
-     Graduate   Course   Department
-     Regulations Catalogue Notices
-        |         |         |
-        +---------+---------+
-                  |
-                  v
-          EXTRACT INFORMATION
-                  |
-                  v
-          VERIFY INFORMATION
-                  |
-                  v
-          SEND DATA TO LLM
-                  |
-                  v
-        COMPREHENSIVE SUMMARY
+              PNU Official Documents
+                       |
+              +--------+--------+
+              |                 |
+              v                 v
+       Curriculum PDF      Semester Guidance PDF
+              |                 |
+              v                 v
+       AI Major Courses    Registration Rules
+       Course Codes        Credit Limits
+       Course Credits      Thesis Research Rules
+              |                 |
+              +--------+--------+
+                       |
+                       v
+                  Python Agent
+                       |
+                       v
+                    Groq LLM
+                       |
+                       v
+             Academic Summary
 ```
 
 **Local Search**: Searches a fixed CSV dataset downloaded from the PNU course catalogue.<br>
