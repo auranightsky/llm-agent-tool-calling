@@ -1,0 +1,6 @@
+pip install: 
+groq
+python-dotenv
+requests
+beautifulsoup4
+pypdf
