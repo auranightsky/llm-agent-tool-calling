@@ -1,0 +1,4 @@
+# Optional: semantic (embedding) search for the agent.
+# Downloads intfloat/multilingual-e5-small (~470 MB) from Hugging Face on first use.
+sentence-transformers>=2.7
+numpy

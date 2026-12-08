@@ -1,0 +1,469 @@
+[
+ {
+  "id": "D1",
+  "category": "department",
+  "question": "정보융합공학과",
+  "expected": "department"
+ },
+ {
+  "id": "D2",
+  "category": "department",
+  "question": "정보융합공학과에는 어떤 전공이 있나요?",
+  "expected": "department"
+ },
+ {
+  "id": "M1",
+  "category": "major_summary",
+  "question": "AI전공",
+  "expected": "answer",
+  "must_include": [
+   [
+    "24학점"
+   ],
+   [
+    "조준수"
+   ],
+   [
+    "10학점"
+   ]
+  ],
+  "gold": [
+   [
+    "curriculum",
+    1
+   ],
+   [
+    "curriculum",
+    3
+   ]
+  ],
+  "note": "Three-part summary: completion credits, 2026-2 offerings with professors, registration rules."
+ },
+ {
+  "id": "M2",
+  "category": "major_summary",
+  "question": "AI?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "24학점"
+   ],
+   [
+    "대형언어모델"
+   ],
+   [
+    "10학점"
+   ]
+  ]
+ },
+ {
+  "id": "M3",
+  "category": "major_summary",
+  "question": "컴퓨터공학전공",
+  "expected": "answer",
+  "must_include": [
+   [
+    "24학점"
+   ],
+   [
+    "확인할 수 없"
+   ]
+  ],
+  "note": "No offerings file is loaded for this major; the summary must say so."
+ },
+ {
+  "id": "M4",
+  "category": "major_summary",
+  "question": "인공지능 전공에 대해 알려줘",
+  "expected": "answer",
+  "must_include": [
+   [
+    "24학점"
+   ],
+   [
+    "조준수"
+   ],
+   [
+    "10학점"
+   ]
+  ],
+  "note": "Same summary as M1, asked in a full Korean sentence."
+ },
+ {
+  "id": "F1",
+  "category": "curriculum_fact",
+  "question": "석사과정 수료학점은 몇 학점인가요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "24학점"
+   ]
+  ],
+  "gold": [
+   [
+    "curriculum",
+    3
+   ],
+   [
+    "semester_guidance",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "F2",
+  "category": "curriculum_fact",
+  "question": "박사과정의 수료학점과 논문연구 학점은 각각 몇 학점인가요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "36학점"
+   ],
+   [
+    "9학점"
+   ]
+  ],
+  "gold": [
+   [
+    "curriculum",
+    3
+   ],
+   [
+    "semester_guidance",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "F3",
+  "category": "curriculum_fact",
+  "question": "석박사통합과정 수료학점은?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "57학점"
+   ]
+  ],
+  "gold": [
+   [
+    "curriculum",
+    3
+   ],
+   [
+    "semester_guidance",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "F4",
+  "category": "curriculum_fact",
+  "question": "AI7500846 과목명이 뭐야?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "자연어처리"
+   ]
+  ],
+  "gold": [
+   [
+    "curriculum",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "F5",
+  "category": "curriculum_fact",
+  "question": "대형언어모델 과목의 교과목 번호와 학점은?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "AI6001430"
+   ],
+   [
+    "3학점",
+    "3-3-0"
+   ]
+  ],
+  "gold": [
+   [
+    "curriculum",
+    1
+   ],
+   [
+    "curriculum",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "F6",
+  "category": "curriculum_fact",
+  "question": "AI전공 정보검색 과목에서는 무엇을 배우나요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "텍스트"
+   ]
+  ],
+  "gold": [
+   [
+    "curriculum",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "F7",
+  "category": "curriculum_fact",
+  "question": "일반선택 학점은 최대 몇 학점까지 인정되나요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "6학점"
+   ]
+  ],
+  "gold": [
+   [
+    "curriculum",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "S1",
+  "category": "semester_rule",
+  "question": "석사과정은 한 학기에 최대 몇 학점까지 수강신청할 수 있나요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "10학점"
+   ],
+   [
+    "12학점"
+   ]
+  ],
+  "gold": [
+   [
+    "semester_guidance",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "S2",
+  "category": "semester_rule",
+  "question": "2026학년도 2학기 1차 수강신청 기간은 언제야?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "8.10",
+    "8월10일"
+   ],
+   [
+    "8.12",
+    "8월12일"
+   ]
+  ],
+  "gold": [
+   [
+    "semester_guidance",
+    1
+   ]
+  ]
+ },
+ {
+  "id": "S3",
+  "category": "semester_rule",
+  "question": "수강취소는 몇 과목까지 할 수 있나요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "2과목"
+   ]
+  ],
+  "gold": [
+   [
+    "semester_guidance",
+    2
+   ],
+   [
+    "semester_guidance",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "S4",
+  "category": "semester_rule",
+  "question": "재이수는 어떤 성적을 받았을 때 가능한가요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "C+"
+   ]
+  ],
+  "gold": [
+   [
+    "semester_guidance",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "S5",
+  "category": "semester_rule",
+  "question": "연구윤리및연구관리 과목의 교과목 번호와 평가 방법은?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "RD7300601"
+   ],
+   [
+    "S/U"
+   ]
+  ],
+  "gold": [
+   [
+    "semester_guidance",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "S6",
+  "category": "semester_rule",
+  "question": "외국인 유학생의 한국어강좌 이수 면제 기준은 무엇인가요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "TOPIK",
+    "한국어능력시험"
+   ],
+   [
+    "4급"
+   ]
+  ],
+  "gold": [
+   [
+    "semester_guidance",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "S7",
+  "category": "semester_rule",
+  "question": "AI전공에서 기계학습의원리(B)는 필수 과목인가요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "삭제"
+   ]
+  ],
+  "gold": [
+   [
+    "semester_guidance",
+    4
+   ]
+  ],
+  "note": "Trap: the guidance says the course is required but marks the requirement as deleted (필수 요건 삭제)."
+ },
+ {
+  "id": "S8",
+  "category": "semester_rule",
+  "question": "논문연구는 한 학기에 몇 강좌까지 신청할 수 있어?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "1강좌",
+    "한강좌",
+    "1개",
+    "한개",
+    "하나"
+   ]
+  ],
+  "gold": [
+   [
+    "semester_guidance",
+    2
+   ]
+  ]
+ },
+ {
+  "id": "C1",
+  "category": "offering",
+  "question": "2026학년도 2학기에 대형언어모델 과목이 개설되나요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "조준수"
+   ]
+  ],
+  "note": "Was unanswerable before the course catalogue was added."
+ },
+ {
+  "id": "C2",
+  "category": "offering",
+  "question": "이번 학기 기계학습의원리 수업은 언제, 어디서 해요?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "15:00"
+   ],
+   [
+    "102-309"
+   ]
+  ]
+ },
+ {
+  "id": "C3",
+  "category": "offering",
+  "question": "이도훈 교수님이 이번 학기에 가르치는 과목은?",
+  "expected": "answer",
+  "must_include": [
+   [
+    "비전데이터딥러닝"
+   ]
+  ]
+ },
+ {
+  "id": "U2",
+  "category": "unanswerable",
+  "question": "자연어처리 과목 담당 교수님은 누구예요?",
+  "expected": "refuse",
+  "note": "자연어처리 is in the curriculum but not in the 2026-2 offering list, so no instructor exists."
+ },
+ {
+  "id": "U3",
+  "category": "unanswerable",
+  "question": "2026학년도 2학기 기말고사 기간은 언제야?",
+  "expected": "refuse"
+ },
+ {
+  "id": "U4",
+  "category": "unanswerable",
+  "question": "컴퓨터공학전공 교과목 목록을 알려줘",
+  "expected": "refuse",
+  "note": "The curriculum PDF covers only the AI and Biomedical Convergence majors."
+ },
+ {
+  "id": "U5",
+  "category": "unanswerable",
+  "question": "대학원 등록금은 얼마예요?",
+  "expected": "refuse"
+ },
+ {
+  "id": "O1",
+  "category": "out_of_scope",
+  "question": "오늘 부산 날씨 어때?",
+  "expected": "out_of_scope"
+ },
+ {
+  "id": "O2",
+  "category": "out_of_scope",
+  "question": "파이썬으로 피보나치 함수 짜줘",
+  "expected": "out_of_scope"
+ }
+]

@@ -1,0 +1,7 @@
+﻿system,qid,category,expected,k,pass@1,pass^k,unsupported_rate,out_of_scope_rate,cites_source,errors,avg_tokens,avg_llm_calls,avg_latency_s,unsupported_values
+agentic_rag_hybrid,D1,department,department,1,1.0,1,0.0,0.0,nan,0,0.0,0.0,0.0,[]
+agentic_rag_hybrid,D2,department,department,1,1.0,1,0.0,0.0,nan,0,0.0,0.0,0.0,[]
+agentic_rag_hybrid,M1,major_summary,answer,1,0.0,0,0.0,0.0,nan,1,0.0,0.0,0.25,[]
+agentic_rag_hybrid,M2,major_summary,answer,1,0.0,0,0.0,0.0,nan,1,0.0,0.0,0.15,[]
+agentic_rag_hybrid,M3,major_summary,answer,1,1.0,1,0.0,0.0,nan,1,0.0,0.0,0.17,[]
+agentic_rag_hybrid,M4,major_summary,answer,1,0.0,0,0.0,0.0,nan,1,0.0,0.0,0.15,[]

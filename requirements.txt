@@ -1,6 +1,7 @@
-pip install: 
-groq
+groq>=0.9
 python-dotenv
 requests
 beautifulsoup4
 pypdf
+numpy
+xlrd
