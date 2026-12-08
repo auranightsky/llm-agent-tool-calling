@@ -3,8 +3,6 @@
 An agentic RAG chatbot for graduate students of the Department of Information Convergence Engineering
 (정보융합공학과), Pusan National University. It answers only from official PNU sources and cites them.
 
-*LLM Programming course project, Meng Socheata (202688563).*
-
 ## Features
 
 **Major summary.** Type just a major, in any phrasing (`AI?`, `인공지능 전공 알려줘`, `컴공`,
@@ -55,6 +53,19 @@ data/                official PDFs and course lists (data/offerings/)
 eval/                test questions, evaluation and security tests
 tests/               unit tests
 ```
+
+## Getting a Groq API key
+
+The assistant uses the Groq API, which needs a free API key.
+
+1. Go to [console.groq.com](https://console.groq.com) and sign up or log in.
+2. Open the API keys page: [console.groq.com/keys](https://console.groq.com/keys).
+3. Create a new API key and give it a name (e.g. `pnu-assistant`).
+4. Copy the key right away; you may not be able to view it again later.
+5. Paste it into your `.env` file (see Setup below) as `GROQ_API_KEY=...`.
+
+Keep the key private and never share it or upload it. The free tier has daily usage limits,
+which you can check in the Groq console.
 
 ## Setup
 
