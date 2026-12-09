@@ -1,3 +1,7 @@
+# This code calls an LLM. 
+# You send one question to the model through Groq, 
+# and the model answers from what it learned in training.
+
 import os
 from dotenv import load_dotenv
 from groq import Groq
