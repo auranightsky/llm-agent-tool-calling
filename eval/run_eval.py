@@ -4,6 +4,7 @@ Usage (from the project root):
     python eval/run_eval.py --offline            # all 25 questions, 1 run each
     python eval/run_eval.py --offline --k 2      # 2 runs per question (pass^k)
     python eval/run_eval.py --offline --only F1 S1
+    python eval/run_eval.py --offline --baseline # same questions, plain LLM without documents
 
 Output in eval/results/:
     raw_<stamp>.jsonl           every run with answer, tool calls, tokens, latency
@@ -35,6 +36,7 @@ def main():
     parser.add_argument("--sleep", type=float, default=2.0, help="seconds between LLM questions (rate limits)")
     parser.add_argument("--questions", default=str(EVAL_DIR / "questions.json"))
     parser.add_argument("--only", nargs="+", help="run only these question ids")
+    parser.add_argument("--baseline", action="store_true", help="plain LLM without documents or tools (no-RAG baseline)")
     args = parser.parse_args()
 
     _, model = get_client()  # fail early if .env is missing
@@ -46,7 +48,11 @@ def main():
     out_dir = EVAL_DIR / "results"
     out_dir.mkdir(exist_ok=True)
     raw_path = out_dir / f"raw_{stamp}.jsonl"
-    agent = AcademicAgent(offline=args.offline)
+    if args.baseline:
+        from eval.baseline import NoRagBaseline
+        agent = NoRagBaseline()
+    else:
+        agent = AcademicAgent(offline=args.offline)
 
     total = len(questions) * args.k
     done = 0
